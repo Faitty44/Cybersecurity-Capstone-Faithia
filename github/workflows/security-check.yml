@@ -1,0 +1,28 @@
+name: Cybersecurity Security Check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project files
+        uses: actions/checkout@v4
+
+      - name: Check for test secret
+        run: |
+          if grep -q 'FAKE_TEST_KEY_DO_NOT_USE' index.html; then
+            echo "Security check failed: Test secret detected!"
+            exit 1
+          else
+            echo "Security check passed: No test secret detected."
+          fi
+
+      - name: Deployment security confirmation
+        run: echo "Cybersecurity deployment check completed."
